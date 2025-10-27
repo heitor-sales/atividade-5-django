@@ -1,0 +1,42 @@
+<h1>Lista de Livros</h1>
+
+<a href="{% url 'livro_create' %}">Novo Livro</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>ISBN</th>
+            <th>Publicação</th>
+            <th>Preço</th>
+            <th>Estoque</th>
+            <th>Editora</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for livro in livros %}
+        <tr>
+            <td>{{ livro.titulo }}</td>
+            <td>{{ livro.isbn }}</td>
+            <td>{{ livro.publicacao }}</td>
+            <td>R$ {{ livro.preco }}</td>
+            <td>{{ livro.estoque }}</td>
+            
+            <td>{{ livro.editora.nome }}</td> 
+            
+            <td>
+                <a href="{% url 'livro_update' livro.pk %}">Editar</a> |
+                <a href="{% url 'livro_delete' livro.pk %}">Excluir</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">Nenhum livro cadastrado.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<br>
+<a href="{% url 'editora_list' %}">Voltar para a Lista de Editoras</a>
